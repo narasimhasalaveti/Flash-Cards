@@ -1,25 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
+import questions from "./data.js";
 
-function App() {
+export default function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <FlashCards />
     </div>
   );
 }
 
-export default App;
+function FlashCards() {
+  const [selectedId, setSelectedId] = useState(null);
+
+  function HandleClick(id) {
+    setSelectedId(id !== selectedId ? id : null);
+  }
+
+  return (
+    <div className="flashcards">
+      {questions.map((item) => (
+        <div
+          key={item.id}
+          onClick={() => HandleClick(item.id)}
+          className={item.id === selectedId ? "selected" : ""}
+        >
+          <p>{item.id === selectedId ? item.answer : item.question}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
